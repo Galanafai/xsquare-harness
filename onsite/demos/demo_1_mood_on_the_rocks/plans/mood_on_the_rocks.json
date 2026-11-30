@@ -1,0 +1,94 @@
+{
+  "goal": "Pick up the drink can, pour it into the red cup, place the can back on the table, then pick up the spoon and stir the red cup.",
+  "context": "An open beverage can, an upright red plastic cup, and a spoon on a green table, seen by a fixed front camera and wrist cameras, with two robot arms.",
+  "steps": [
+    {
+      "id": "pick_can",
+      "arm": "right",
+      "instructions": [
+        "Pick up the drink can from the table."
+      ],
+      "question": "Is a gripper firmly holding the drink can lifted upright off the table? Answer no if the can is still resting on the table or if the gripper is empty.",
+      "budget_seconds": 45,
+      "min_seconds": 4,
+      "max_retries": 2,
+      "confirmations": 2,
+      "idle_reset_seconds": 8.0,
+      "on_timeout": "stop",
+      "reset_history_on_advance": false,
+      "state_done": {
+        "arm": "right_ee",
+        "gripper_min": 0.18,
+        "gripper_max": 0.78,
+        "min_lift_z": 0.025,
+        "min_z": 0.065,
+        "confirmations": 2
+      }
+    },
+    {
+      "id": "pour",
+      "arm": "right",
+      "instructions": [
+        "Pour the drink from the can into the red cup."
+      ],
+      "question": "Has the drink can been aligned over the red cup and tilted to pour into the red cup? Answer yes once the can is clearly tilted over the red cup opening pouring. Answer no if the can is still upright or not over the red cup.",
+      "budget_seconds": 45,
+      "min_seconds": 5,
+      "max_retries": 1,
+      "confirmations": 2,
+      "requires_previous_done": true,
+      "use_start_reference": true,
+      "on_timeout": "skip",
+      "max_loops": 2,
+      "state_lost": {
+        "arm": "right_ee",
+        "goto": "pick_can",
+        "min_seconds": 4.0,
+        "gripper_below": 0.10,
+        "min_z": 0.08,
+        "confirmations": 3
+      }
+    },
+    {
+      "id": "place_can",
+      "arm": "right",
+      "instructions": [
+        "Place the drink can upright back on the table and release it."
+      ],
+      "question": "Is the drink can standing upright back on the table with the gripper released and no longer holding it?",
+      "budget_seconds": 35,
+      "min_seconds": 4,
+      "max_retries": 1,
+      "confirmations": 2,
+      "on_timeout": "skip"
+    },
+    {
+      "id": "pick_spoon",
+      "arm": "either",
+      "instructions": [
+        "Pick up the spoon from the table."
+      ],
+      "question": "Is a gripper holding the spoon lifted off the table? Answer no if the spoon is still resting on the table or if both grippers are empty.",
+      "budget_seconds": 40,
+      "min_seconds": 4,
+      "max_retries": 2,
+      "confirmations": 2,
+      "idle_reset_seconds": 8.0,
+      "on_timeout": "stop"
+    },
+    {
+      "id": "stir",
+      "arm": "either",
+      "instructions": [
+        "Put the spoon into the red cup and stir."
+      ],
+      "question": "Is the spoon inside the red cup stirring it? Answer no if the spoon is still outside the red cup.",
+      "budget_seconds": 30,
+      "min_seconds": 8,
+      "max_retries": 1,
+      "confirmations": 2,
+      "requires_previous_done": true,
+      "on_timeout": "stop"
+    }
+  ]
+}

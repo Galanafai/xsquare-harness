@@ -1,0 +1,6 @@
+{
+  "url": "https://openrouter.ai/api/v1/chat/completions",
+  "model": "google/gemini-4-carbon",
+  "api_key": "",
+  "timeout": 20
+}

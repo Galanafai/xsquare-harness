@@ -1,0 +1,27 @@
+{
+  "goal": "Pick up the red cup and put it back down.",
+  "context": "One red plastic Solo cup on a green table, two robot arms, seen from a fixed front camera.",
+  "steps": [
+    {
+      "id": "pick",
+      "instructions": [
+        "Gently pick up the red cup and hold it above the table."
+      ],
+      "question": "Is the red cup held by a robot gripper and lifted clearly off the table?",
+      "budget_seconds": 45,
+      "min_seconds": 5,
+      "max_retries": 1
+    },
+    {
+      "id": "put_down",
+      "instructions": [
+        "Gently put the red cup back down on the table and let go of it."
+      ],
+      "question": "Is the red cup standing upright on the table with no robot gripper holding it?",
+      "budget_seconds": 30,
+      "min_seconds": 5,
+      "max_retries": 1,
+      "requires_previous_done": true
+    }
+  ]
+}

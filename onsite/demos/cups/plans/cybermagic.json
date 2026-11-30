@@ -1,0 +1,44 @@
+{
+  "goal": "Use the right gripper to pick up the inverted red cup on the right and cover the tennis ball with it.",
+  "context": "A red plastic cup (it should be turned upside down, opening on the table) and a yellow-green tennis ball on a green table, seen by a fixed front camera, with two robot arms. The tennis ball is NOT the cup.",
+  "steps": [
+    {
+      "id": "grasp",
+      "instructions": [
+        "Use only the right gripper. Gently pick up the red cup on the right side of the table. Keep its opening facing down and hold it just above the table. Keep the left arm still."
+      ],
+      "question": "Is a robot gripper currently holding the RED CUP? Answer no if the gripper is holding the yellow-green tennis ball, or holding nothing, or if the cup is just standing on the table.",
+      "budget_seconds": 60,
+      "min_seconds": 5,
+      "max_retries": 1,
+      "confirmations": 3
+    },
+    {
+      "id": "align",
+      "instructions": [
+        "Use only the right gripper and keep holding the red cup, opening down. Move its opening directly above the tennis ball. Hold it there without lowering or releasing it. Keep the left arm still."
+      ],
+      "question": "Is the RED CUP, held by a robot gripper, positioned directly above the tennis ball, with the ball right below the cup's opening? Answer no if the cup is off to the side of the ball or the gripper holds something else.",
+      "budget_seconds": 45,
+      "min_seconds": 5,
+      "max_retries": 1,
+      "requires_previous_done": true,
+      "precondition_question": "Is a robot gripper currently holding the RED CUP? Answer no if the gripper is holding the yellow-green tennis ball, or holding nothing, or if the cup is just standing on the table.",
+      "precondition_goto": "grasp",
+      "precondition_fails": 3,
+      "precondition_every": 3,
+      "max_loops": 2
+    },
+    {
+      "id": "lower",
+      "instructions": [
+        "Use only the right gripper. Keep the cup opening facing down. Slowly lower the aligned cup straight down around the tennis ball. Release it when its rim rests on the table. Do not press down. Keep the left arm still."
+      ],
+      "question": "Does the red cup cover the tennis ball, with the ball hidden under the cup and the cup's rim resting on the table, and is no gripper holding the cup?",
+      "budget_seconds": 60,
+      "min_seconds": 5,
+      "max_retries": 1,
+      "requires_previous_done": true
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "goal": "Pick up the drink can, pour it into the red cup, place the can back on the table, then pick up the spoon and stir the red cup.",
+  "context": "An open metal can (green and blue), an upright red plastic cup, and a spoon on a green table, seen by a fixed front camera and wrist cameras, with two robot arms. The can is held by its body; its opening is the top end.",
+  "steps": [
+    {
+      "id": "grasp_can",
+      "arm": "right",
+      "instructions": [
+        "Grasp the drink can around the middle of its body with the right gripper, keep it upright with its opening free, and lift it a little off the table.",
+        "Pick up the drink can from the table."
+      ],
+      "question": "Is the right gripper holding the metal can around its body (not covering the opening), with the can upright and lifted clearly off the table? Answer no if the can is still on the table, lying down, or the gripper is empty.",
+      "budget_seconds": 45,
+      "min_seconds": 4,
+      "max_retries": 2,
+      "confirmations": 2,
+      "idle_reset_seconds": 8.0,
+      "on_timeout": "stop",
+      "reset_history_on_advance": false,
+      "state_done": {
+        "arm": "right_ee",
+        "gripper_min": 0.18,
+        "gripper_max": 0.78,
+        "min_lift_z": 0.025,
+        "min_z": 0.065,
+        "confirmations": 2
+      }
+    },
+    {
+      "id": "align",
+      "arm": "right",
+      "instructions": [
+        "Carry the upright can to the red cup and hold it still with its opening directly above the red cup."
+      ],
+      "question": "Is the opening (top end) of the metal can directly above the opening of the red cup, within about one cup width, with the can still upright and held by the gripper? Answer no if the can is off to the side of the cup, is not held, or is already tilted.",
+      "budget_seconds": 35,
+      "min_seconds": 4,
+      "max_retries": 1,
+      "confirmations": 2,
+      "requires_previous_done": true,
+      "on_timeout": "skip",
+      "precondition_question": "Is the metal can still held by the gripper above the table?",
+      "precondition_goto": "grasp_can",
+      "precondition_fails": 3,
+      "precondition_every": 3,
+      "max_loops": 2
+    },
+    {
+      "id": "pour",
+      "arm": "right",
+      "instructions": [
+        "Slowly tilt the can so its opening points down into the red cup and pour the drink into the cup."
+      ],
+      "question": "Is the metal can tilted well past horizontal with its opening pointing down into the red cup, directly over the cup opening, and still held by the gripper? Answer no if the can is still upright or its opening is not over the red cup.",
+      "budget_seconds": 30,
+      "min_seconds": 6,
+      "max_retries": 1,
+      "confirmations": 2,
+      "use_start_reference": true,
+      "on_timeout": "skip",
+      "precondition_question": "Is the opening of the metal can still above the red cup?",
+      "precondition_goto": "align",
+      "precondition_fails": 3,
+      "precondition_every": 3,
+      "max_loops": 2
+    },
+    {
+      "id": "place_can",
+      "arm": "right",
+      "instructions": [
+        "Bring the can back upright, set it down on the table and release it."
+      ],
+      "question": "Is the can standing upright on the table with the gripper released and no longer holding it?",
+      "budget_seconds": 35,
+      "min_seconds": 4,
+      "max_retries": 1,
+      "confirmations": 2,
+      "on_timeout": "skip"
+    },
+    {
+      "id": "pick_spoon",
+      "arm": "either",
+      "instructions": [
+        "Pick up the spoon from the table."
+      ],
+      "question": "Is a gripper holding the spoon lifted off the table? Answer no if the spoon is still resting on the table or if both grippers are empty.",
+      "budget_seconds": 40,
+      "min_seconds": 4,
+      "max_retries": 2,
+      "confirmations": 2,
+      "idle_reset_seconds": 8.0,
+      "on_timeout": "stop"
+    },
+    {
+      "id": "stir",
+      "arm": "either",
+      "instructions": [
+        "Put the spoon into the red cup and stir."
+      ],
+      "question": "Is the spoon inside the red cup stirring it? Answer no if the spoon is still outside the red cup.",
+      "budget_seconds": 30,
+      "min_seconds": 8,
+      "max_retries": 1,
+      "confirmations": 2,
+      "requires_previous_done": true,
+      "on_timeout": "stop"
+    }
+  ]
+}

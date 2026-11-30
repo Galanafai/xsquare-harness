@@ -1,0 +1,121 @@
+{
+  "goal": "Pick up the drink can, pour it into the red cup once, place the can back, then pick up the spoon and stir the red cup.",
+  "context": "An open metal drink can (green and blue), an upright red plastic cup and a spoon on a green table, two robot arms. Robot-state rules fire first, then the vision agent confirms each step.",
+  "steps": [
+    {
+      "id": "pick_can",
+      "arm": "right",
+      "instructions": [
+        "Pick up the drink can from the table."
+      ],
+      "question": "Is a gripper holding the metal drink can (green and blue) upright, lifted clearly off the table? Answer no if the can is still on the table or no gripper holds it.",
+      "budget_seconds": 40,
+      "min_seconds": 2,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip",
+      "reset_history_on_advance": false,
+      "state_done": {
+        "arm": "right_ee",
+        "gripper_min": 0.18,
+        "gripper_max": 0.78,
+        "min_lift_z": 0.025,
+        "min_z": 0.065,
+        "confirmations": 2,
+        "vision_confirm": {
+          "grace_seconds": 5.0,
+          "max_repours": 0
+        }
+      }
+    },
+    {
+      "id": "pour",
+      "arm": "right",
+      "instructions": [
+        "Pour the drink from the can into the red cup."
+      ],
+      "question": "Is the metal can being tilted to pour toward the red cup? Answer yes if the can is held tilted sideways or downward (past horizontal) with its opening pointing toward the red cup and close to it, within about one cup width of the cup rim, or directly over it. The can may be empty. Answer no if the can is upright, standing or lying on the table, or its opening points away from the cup.",
+      "budget_seconds": 75,
+      "min_seconds": 3,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip",
+      "state_done": {
+        "mode": "tilt_then_upright",
+        "arm": "right_ee",
+        "axis": "roll",
+        "tilt_deg": 30,
+        "upright_deg": 15,
+        "confirmations": 2,
+        "vision_confirm": {
+          "grace_seconds": 6.0,
+          "max_repours": 1,
+          "evidence_yes": 1
+        }
+      }
+    },
+    {
+      "id": "place_can",
+      "arm": "right",
+      "instructions": [
+        "Place the drink can upright back on the table and release it."
+      ],
+      "question": "Is the metal drink can standing upright on the table with the gripper open and no longer holding it?",
+      "budget_seconds": 25,
+      "min_seconds": 4,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip",
+      "state_done": {
+        "mode": "release",
+        "arm": "right_ee",
+        "holding_min": 0.18,
+        "open_below": 0.08,
+        "confirmations": 2,
+        "vision_confirm": {
+          "grace_seconds": 5.0,
+          "max_repours": 0
+        }
+      }
+    },
+    {
+      "id": "pick_spoon",
+      "arm": "either",
+      "instructions": [
+        "Pick up the spoon from the table."
+      ],
+      "question": "Is a gripper holding the spoon lifted off the table? Answer no if the spoon is still resting on the table or both grippers are empty.",
+      "budget_seconds": 40,
+      "min_seconds": 3,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip",
+      "reset_history_on_advance": false,
+      "state_done": {
+        "arm": "either",
+        "gripper_min": 0.15,
+        "gripper_max": 1.2,
+        "min_lift_z": 0.025,
+        "min_z": 0.06,
+        "confirmations": 2,
+        "vision_confirm": {
+          "grace_seconds": 5.0,
+          "max_repours": 0
+        }
+      }
+    },
+    {
+      "id": "stir",
+      "arm": "either",
+      "instructions": [
+        "Put the spoon into the red cup and stir."
+      ],
+      "question": "Is the spoon inside the red cup and being moved around in it to stir? Answer no if the spoon is outside the cup or not moving in it.",
+      "budget_seconds": 25,
+      "min_seconds": 5,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip"
+    }
+  ]
+}

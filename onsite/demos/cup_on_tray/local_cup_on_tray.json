@@ -1,0 +1,39 @@
+{
+  "mode": "benchmark",
+  "task_name": "Place the cup upright on the tray",
+  "model": {
+    "config_name": "cup_on_tray_wallx",
+    "deploy": "lan",
+    "model_address": "wss://maas-api.x2robot.com/v1/vla/wallx",
+    "robot_type": "DESKTOP",
+    "mode_type": "EndPose",
+    "infer_type": "sync",
+    "infer_params": {
+      "action_horizon": 32,
+      "control_dt": 0.005,
+      "interpolate_multiplier": 8,
+      "async_params": {
+        "api_schema": "public_v2",
+        "embodiment": "quanta_x1_pro/gripper-g",
+        "normalization": "provided",
+        "control_context": "masked"
+      }
+    }
+  },
+  "data": [
+    {
+      "case_id": 1,
+      "instruction": "Pick up the cup and place it upright on the tray.",
+      "image_path": "",
+      "env_description": {
+        "cup": "Empty cup standing upright to the left of the tray",
+        "tray": "Flat and stationary near the center of the workspace"
+      },
+      "scores_dict": {
+        "Lift the cup clear of the table": 3,
+        "Release the cup upright on the tray": 7
+      },
+      "timeout": 120
+    }
+  ]
+}

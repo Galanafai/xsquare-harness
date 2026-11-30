@@ -1,0 +1,56 @@
+{
+  "mode": "benchmark",
+  "task_name": "cybermagic",
+  "model": {
+    "config_name": "cybermagic_wallx",
+    "deploy": "lan",
+    "model_address": "ws://<ROBOT_IP>:33677",
+    "robot_type": "DESKTOP",
+    "mode_type": "EndPose",
+    "infer_type": "sync",
+    "infer_params": {
+      "action_horizon": 32,
+      "control_dt": 0.005,
+      "interpolate_multiplier": 8,
+      "async_params": {
+        "api_schema": "public_v2",
+        "embodiment": "quanta_x1_pro/gripper-g",
+        "normalization": "provided",
+        "control_context": "masked"
+      }
+    }
+  },
+  "data": [
+    {
+      "case_id": 1,
+      "instruction": "Gently pick up the upside-down paper cup with the right gripper and hold it above the table.",
+      "image_path": "",
+      "env_description": {
+        "paper_cup": "One opaque paper cup upside down on the table, open rim down, within reach of the right gripper. Nothing is under it.",
+        "workspace": "The cup is the only loose object in the workspace. Leave room around and above it for grasping and lifting."
+      },
+      "scores_dict": {
+        "The right gripper grasps the paper cup without crushing it": 4,
+        "The entire cup rim clears the table": 4,
+        "The cup remains held above the table": 2
+      },
+      "timeout": 120
+    },
+    {
+      "case_id": 2,
+      "instruction": "Gently lift the upside-down paper cup with the right gripper to reveal the object underneath. Hold the cup above the table.",
+      "image_path": "",
+      "env_description": {
+        "paper_cup": "One opaque paper cup upside down, covering a small lightweight prop. The cup is within reach of the right gripper.",
+        "hidden_prop": "A small apple prop or ball fits fully beneath the cup without touching its walls. It should remain on the table when the cup is lifted.",
+        "workspace": "Only one cup is used. Leave clearance around and above the cup."
+      },
+      "scores_dict": {
+        "The right gripper grasps the paper cup without crushing it": 3,
+        "The cup is lifted and the hidden prop is revealed": 5,
+        "The prop stays on the table while the cup is held above it": 2
+      },
+      "timeout": 120
+    }
+  ]
+}

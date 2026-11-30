@@ -1,0 +1,32 @@
+{
+  "goal": "Put the black spoon in the white cup, then stir.",
+  "context": "A white cup and a black spoon on a table, seen by a fixed front camera and two wrist cameras, with two robot arms.",
+  "steps": [
+    {
+      "id": "spoon_in",
+      "arm": "either",
+      "instructions": [
+        "Put the black spoon into the white cup."
+      ],
+      "question": "Is the black spoon in the white cup? Answer yes only if the spoon is clearly inside or resting in the white cup.",
+      "budget_seconds": 120,
+      "min_seconds": 5,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip"
+    },
+    {
+      "id": "stir",
+      "arm": "either",
+      "instructions": [
+        "Stir the white cup with the black spoon."
+      ],
+      "question": "Is the black spoon inside the white cup and being moved around in it? Answer yes only if the spoon is clearly in the cup and moving.",
+      "budget_seconds": 300,
+      "min_seconds": 5,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip"
+    }
+  ]
+}

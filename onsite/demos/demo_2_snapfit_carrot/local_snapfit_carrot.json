@@ -1,0 +1,61 @@
+{
+  "mode": "benchmark",
+  "task_name": "snapfit_carrot",
+  "model": {
+    "config_name": "snapfit_carrot_wallx",
+    "deploy": "lan",
+    "model_address": "wss://maas-api.x2robot.com/v1/vla/wallx",
+    "robot_type": "DESKTOP",
+    "mode_type": "EndPose",
+    "infer_type": "sync",
+    "infer_params": {
+      "action_horizon": 32,
+      "control_dt": 0.005,
+      "interpolate_multiplier": 8,
+      "async_params": {
+        "api_schema": "public_v2",
+        "embodiment": "quanta_x1_pro/gripper-g",
+        "normalization": "provided",
+        "control_context": "masked"
+      }
+    }
+  },
+  "data": [
+    {
+      "case_id": 1,
+      "instruction": "Assemble the white SnapFit v21 toy: push the thin core into the long body's slot, insert the pin, seat the body on the cover's thick shaft, fold it flat, and place the assembled toy on the output mat.",
+      "image_path": "",
+      "env_description": {
+        "wide_cover_plate": "All white, lying flat with the thick shaft facing up; the black dot on its wide face stays up.",
+        "long_body": "All white, wide face up with its dot; the straight slot opens toward the core and the arrow points forward.",
+        "thin_core": "All white, wide face up with its dot and orientation arrow; its thick blunt nose points into the body's slot.",
+        "pin": "All white, small pin with a dot on one end, lying beside the body.",
+        "output_mat": "Clear and within the robot's reachable workspace.",
+        "note": "Black marks are hand-drawn and optional; without them use the shape-only table (--parts v21plain)."
+      },
+      "scores_dict": {
+        "Core pushed into the body until the pin hole lines up": 3,
+        "Pin inserted fully into the body": 2,
+        "Body seated on the cover's shaft and folded flat": 4,
+        "Assembled toy is released on the output mat": 1
+      },
+      "timeout": 480
+    },
+    {
+      "case_id": 2,
+      "instruction": "Pick up the loose button beside the shell, align it with the exposed button opening, and seat it fully in the snap fit.",
+      "image_path": "",
+      "env_description": {
+        "subassembly": "Preassembled handle, slider, and shell at the center of the table, oriented so the target opening is visible and reachable.",
+        "target_button": "One loose button lying beside the subassembly.",
+        "other_button": "Already seated so that only the target opening is empty."
+      },
+      "scores_dict": {
+        "Target button is lifted clear of the table": 2,
+        "Target button is aligned with the empty opening": 3,
+        "Target button meets the fully seated criterion established on the test print": 5
+      },
+      "timeout": 480
+    }
+  ]
+}

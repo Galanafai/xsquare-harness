@@ -1,0 +1,19 @@
+{
+  "goal": "Take the cap off the bottle.",
+  "context": "A bottle with a screw-on cap on a table, seen by a fixed front camera and two wrist cameras, with two robot arms.",
+  "steps": [
+    {
+      "id": "unscrew",
+      "arm": "either",
+      "instructions": [
+        "Hold the bottle with one hand and twist the cap with the other hand to unscrew it."
+      ],
+      "question": "Has the cap been taken off the bottle? Answer yes only if the cap is clearly no longer screwed on.",
+      "budget_seconds": 240,
+      "min_seconds": 5,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "goal": "Unscrew the cap of the bottle, pour it into the white cup, then stir the cup with the spoon.",
+  "context": "A bottle with a black screw-on cap, a white cup and a spoon on a table, seen by a fixed front camera and two wrist cameras, with two robot arms.",
+  "steps": [
+    {
+      "id": "unscrew",
+      "arm": "either",
+      "instructions": [
+        "Hold the bottle with one hand and twist the cap counterclockwise with the other hand to unscrew it."
+      ],
+      "question": "Has the cap been taken off the bottle? Answer yes only if the cap is clearly no longer screwed on.",
+      "budget_seconds": 150,
+      "min_seconds": 5,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip"
+    },
+    {
+      "id": "pour",
+      "arm": "either",
+      "instructions": [
+        "Pour the bottle into the white cup."
+      ],
+      "question": "Is the bottle tilted over the white cup, pouring into it? Answer yes only if the bottle is held tilted sideways or downward with its opening over or right next to the white cup.",
+      "budget_seconds": 150,
+      "min_seconds": 5,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip",
+      "state_done": {
+        "arm": "either",
+        "mode": "tilt_then_upright",
+        "tilt_deg": 45,
+        "upright_deg": 20,
+        "confirmations": 2,
+        "vision_confirm": {
+          "evidence_yes": 1,
+          "grace_seconds": 8,
+          "max_repours": 0
+        }
+      }
+    },
+    {
+      "id": "stir",
+      "arm": "either",
+      "instructions": [
+        "Hold the spoon and stir it in the white cup."
+      ],
+      "question": "Is the spoon held by a robot hand and moving around inside the white cup? Answer yes only if the spoon is clearly in the cup and being moved.",
+      "budget_seconds": 400,
+      "min_seconds": 15,
+      "max_retries": 0,
+      "confirmations": 3,
+      "on_timeout": "skip"
+    }
+  ]
+}

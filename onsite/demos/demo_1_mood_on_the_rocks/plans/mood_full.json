@@ -1,0 +1,104 @@
+{
+  "goal": "Pick up the drink can, pour it into the red cup once, place the can back, then pick up the spoon and stir the red cup.",
+  "context": "A metal drink can, an upright red plastic cup and a spoon on a green table, two robot arms. State-switched instructions from robot readings only, no vision.",
+  "steps": [
+    {
+      "id": "pick_can",
+      "arm": "right",
+      "instructions": [
+        "Pick up the drink can from the table."
+      ],
+      "question": "Is the can held? (unused: this plan advances on the robot's own state)",
+      "budget_seconds": 40,
+      "min_seconds": 2,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip",
+      "reset_history_on_advance": false,
+      "state_done": {
+        "arm": "right_ee",
+        "gripper_min": 0.18,
+        "gripper_max": 0.78,
+        "min_lift_z": 0.025,
+        "min_z": 0.065,
+        "confirmations": 2
+      }
+    },
+    {
+      "id": "pour",
+      "arm": "right",
+      "instructions": [
+        "Pour the drink from the can into the red cup."
+      ],
+      "question": "Is the can pouring? (unused)",
+      "budget_seconds": 60,
+      "min_seconds": 3,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip",
+      "state_done": {
+        "mode": "tilt_then_upright",
+        "arm": "right_ee",
+        "axis": "roll",
+        "tilt_deg": 30,
+        "upright_deg": 15,
+        "confirmations": 2
+      }
+    },
+    {
+      "id": "place_can",
+      "arm": "right",
+      "instructions": [
+        "Place the drink can upright back on the table and release it."
+      ],
+      "question": "Is the can placed? (unused)",
+      "budget_seconds": 25,
+      "min_seconds": 4,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip",
+      "state_done": {
+        "mode": "release",
+        "arm": "right_ee",
+        "holding_min": 0.18,
+        "open_below": 0.08,
+        "confirmations": 2
+      }
+    },
+    {
+      "id": "pick_spoon",
+      "arm": "either",
+      "instructions": [
+        "Pick up the spoon from the table."
+      ],
+      "question": "Is the spoon held? (unused: this plan advances on the robot's own state)",
+      "budget_seconds": 40,
+      "min_seconds": 3,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip",
+      "reset_history_on_advance": false,
+      "state_done": {
+        "arm": "either",
+        "gripper_min": 0.15,
+        "gripper_max": 1.2,
+        "min_lift_z": 0.025,
+        "min_z": 0.06,
+        "confirmations": 2
+      }
+    },
+    {
+      "id": "stir",
+      "arm": "either",
+      "instructions": [
+        "Put the spoon into the red cup and stir."
+      ],
+      "question": "Is the spoon stirring? (unused)",
+      "budget_seconds": 20,
+      "min_seconds": 5,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip"
+    }
+  ]
+}

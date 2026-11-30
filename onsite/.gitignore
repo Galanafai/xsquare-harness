@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+wallx-headers.json
+/API_Tutorial_and_User_Guide.docx
+.cache/
+MUJOCO_LOG.TXT
+demos/demo_2_snapfit_carrot/experiments/v11/vla/runs/
+
+# Closed-loop trial recordings: keep raw frames out of git
+trials/**/frames/

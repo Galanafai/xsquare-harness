@@ -1,0 +1,32 @@
+{
+  "goal": "Unscrew the cap of the bottle, then pour the bottle into the white cup.",
+  "context": "A bottle with a black screw-on cap and a white cup on a table, seen by a fixed front camera and two wrist cameras, with two robot arms.",
+  "steps": [
+    {
+      "id": "unscrew",
+      "arm": "either",
+      "instructions": [
+        "Hold the bottle with one hand and twist the cap counterclockwise with the other hand to unscrew it."
+      ],
+      "question": "Has the cap been taken off the bottle? Answer yes only if the cap is clearly no longer screwed on.",
+      "budget_seconds": 240,
+      "min_seconds": 5,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip"
+    },
+    {
+      "id": "pour",
+      "arm": "either",
+      "instructions": [
+        "Pour the bottle into the white cup."
+      ],
+      "question": "Is the bottle tilted over the white cup, pouring into it? Answer yes only if the bottle is held tilted sideways or downward with its opening over or right next to the white cup.",
+      "budget_seconds": 300,
+      "min_seconds": 5,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip"
+    }
+  ]
+}

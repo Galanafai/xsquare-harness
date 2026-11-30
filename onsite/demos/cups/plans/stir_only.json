@@ -1,0 +1,19 @@
+{
+  "goal": "Stir the white cup with the black spoon.",
+  "context": "A white cup with a black spoon in it on a table, seen by a fixed front camera and two wrist cameras, with two robot arms.",
+  "steps": [
+    {
+      "id": "stir",
+      "arm": "either",
+      "instructions": [
+        "Hold the white cup with one hand and stir the black spoon in the cup with the other hand."
+      ],
+      "question": "Is one robot hand holding the white cup while the other hand holds the black spoon inside it, moving it around? Answer yes only if both are clearly true.",
+      "budget_seconds": 180,
+      "min_seconds": 5,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "skip"
+    }
+  ]
+}

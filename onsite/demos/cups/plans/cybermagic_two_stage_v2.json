@@ -1,0 +1,40 @@
+{
+  "goal": "Use the right gripper to pick up the inverted red cup on the right and cover the tennis ball with it.",
+  "context": "A red plastic cup (turned upside down, opening on the table) and a yellow-green tennis ball on a green table, seen by a fixed front camera and a right wrist camera, with two robot arms. The tennis ball is NOT the cup.",
+  "steps": [
+    {
+      "id": "grasp",
+      "instructions": [
+        "Pick up the red cup by its sides with the right gripper, keeping its opening down, and lift it high above the table. Keep the left arm still."
+      ],
+      "question": "Is the right gripper holding the red cup lifted off the table? Answer no if the cup is still resting on the table or if the gripper is empty.",
+      "budget_seconds": 60,
+      "min_seconds": 5,
+      "max_retries": 0,
+      "confirmations": 2,
+      "on_timeout": "stop",
+      "reset_history_on_advance": false,
+      "state_done": {
+        "arm": "right_ee",
+        "gripper_min": 0.30,
+        "gripper_max": 0.62,
+        "min_lift_z": 0.025,
+        "min_z": 0.055,
+        "confirmations": 2
+      }
+    },
+    {
+      "id": "cover",
+      "instructions": [
+        "Keep holding the red cup high above the tennis ball. Move it directly over the ball, slowly lower it straight down until the rim rests on the table around the ball, then release the cup. Keep the left arm still."
+      ],
+      "question": "Is the red cup resting on the table with no gripper holding it, and is the yellow-green tennis ball hidden (not visible anywhere on the table)? Answer no if the tennis ball is still visible or if a gripper is still holding the cup.",
+      "budget_seconds": 90,
+      "min_seconds": 5,
+      "max_retries": 0,
+      "confirmations": 2,
+      "requires_previous_done": true,
+      "on_timeout": "stop"
+    }
+  ]
+}

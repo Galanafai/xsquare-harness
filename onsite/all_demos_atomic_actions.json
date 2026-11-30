@@ -1,0 +1,298 @@
+{
+  "competition": "Embodied Agent Hackathon",
+  "version": "1.1",
+  "description": "Master atomic action breakdown, physical media, and precision correction parameters for all 5 demos.",
+  "demos": [
+    {
+      "demo_id": "demo_1",
+      "demo_name": "Mood on the Rocks",
+      "scenario": "Commercial / Entertainment Service",
+      "atomic_actions": [
+        {
+          "step_id": 1,
+          "action_code": "M1",
+          "action_name": "Move_Free",
+          "physical_media": "Air / Open Workspace",
+          "precision_tolerance": "±10mm",
+          "correction_parameter": "None"
+        },
+        {
+          "step_id": 2,
+          "action_code": "G1",
+          "action_name": "Grasp_Rigid_Easy",
+          "physical_media": "Bottle Bands / Cap Surfaces / Vessel Handles",
+          "precision_tolerance": "Grip force limit",
+          "correction_parameter": "Motor current monitoring"
+        },
+        {
+          "step_id": 3,
+          "action_code": "C3",
+          "action_name": "Dual_Asymmetric",
+          "physical_media": "Dual Arms (Bottle & Cap)",
+          "precision_tolerance": "Coordination sync offset < 10ms",
+          "correction_parameter": "Relative trajectory interpolation"
+        },
+        {
+          "step_id": 4,
+          "action_code": "F5",
+          "action_name": "Screw_Rotate",
+          "physical_media": "Threaded Bottle Cap",
+          "precision_tolerance": "Torque limit < 1.5 N·m",
+          "correction_parameter": "Current/torque feedback loop"
+        },
+        {
+          "step_id": 5,
+          "action_code": "P2",
+          "action_name": "Place_Coarse",
+          "physical_media": "Cap Tray / Designated Surface",
+          "precision_tolerance": "±5mm",
+          "correction_parameter": "Visual position reset"
+        },
+        {
+          "step_id": 6,
+          "action_code": "M3",
+          "action_name": "Align_Coarse",
+          "physical_media": "Pouring Mouth / Mixing Vessel Opening",
+          "precision_tolerance": "2cm - 5cm center offset",
+          "correction_parameter": "RGB-D bounding box alignment"
+        },
+        {
+          "step_id": 7,
+          "action_code": "L1",
+          "action_name": "Fluid_Pour_Coarse",
+          "physical_media": "Room-temperature Liquid (Water with food coloring)",
+          "precision_tolerance": "Vessel opening > 8cm",
+          "correction_parameter": "Visual level tracking"
+        },
+        {
+          "step_id": 8,
+          "action_code": "C1",
+          "action_name": "Dual_Hold_Move",
+          "physical_media": "Mixing Vessel / Stirring Tool",
+          "precision_tolerance": "Stability tolerance ±2mm",
+          "correction_parameter": "Synchronized bimanual feedback"
+        }
+      ]
+    },
+    {
+      "demo_id": "demo_2",
+      "demo_name": "SnapFit Carrot",
+      "scenario": "Light Manufacturing / Toy Assembly",
+      "atomic_actions": [
+        {
+          "step_id": 1,
+          "action_code": "G1",
+          "action_name": "Grasp_Rigid_Easy",
+          "physical_media": "Rigid Printed PLA/PETG Components",
+          "precision_tolerance": "Grip friction limit",
+          "correction_parameter": "Motor current feedback check"
+        },
+        {
+          "step_id": 2,
+          "action_code": "M1",
+          "action_name": "Move_Free",
+          "physical_media": "Air / Open Workspace",
+          "precision_tolerance": "±10mm",
+          "correction_parameter": "None"
+        },
+        {
+          "step_id": 3,
+          "action_code": "M3",
+          "action_name": "Align_Coarse",
+          "physical_media": "Toy Assembly Interface",
+          "precision_tolerance": "2cm - 5cm offset",
+          "correction_parameter": "Visual template matching"
+        },
+        {
+          "step_id": 4,
+          "action_code": "C1",
+          "action_name": "Dual_Hold_Move",
+          "physical_media": "Handle Subassembly / Component",
+          "precision_tolerance": "Position locking ±1mm",
+          "correction_parameter": "Bimanual support coordination"
+        },
+        {
+          "step_id": 5,
+          "action_code": "C3",
+          "action_name": "Dual_Asymmetric",
+          "physical_media": "Shell & Button Mating",
+          "precision_tolerance": "Asymmetric trajectory sync",
+          "correction_parameter": "Force/Torque monitoring"
+        },
+        {
+          "step_id": 6,
+          "action_code": "F4",
+          "action_name": "Precision_Insert",
+          "physical_media": "Snap-fit Button / Plastic Mating Hole",
+          "precision_tolerance": "Insertion depth ±0.5mm",
+          "correction_parameter": "Impedance control & bounded retry"
+        },
+        {
+          "step_id": 7,
+          "action_code": "F2",
+          "action_name": "Push_Pull_1D",
+          "physical_media": "Slider Guide / Mechanical Joint",
+          "precision_tolerance": "Linear stroke tracking",
+          "correction_parameter": "Mechanism travel verification"
+        },
+        {
+          "step_id": 8,
+          "action_code": "P2",
+          "action_name": "Place_Coarse",
+          "physical_media": "Output Zone Mat",
+          "precision_tolerance": "±5mm",
+          "correction_parameter": "Final placement reset"
+        }
+      ]
+    },
+    {
+      "demo_id": "demo_3",
+      "demo_name": "CyberMagic",
+      "scenario": "Business / Entertainment Service",
+      "atomic_actions": [
+        {
+          "step_id": 1,
+          "action_code": "M1",
+          "action_name": "Move_Free",
+          "physical_media": "Air / Tabletop Surface",
+          "precision_tolerance": "±10mm",
+          "correction_parameter": "None"
+        },
+        {
+          "step_id": 2,
+          "action_code": "M3",
+          "action_name": "Align_Coarse",
+          "physical_media": "Paper Cup Center Area",
+          "precision_tolerance": "2cm - 5cm center offset",
+          "correction_parameter": "Fast point-cloud centroid calculation"
+        },
+        {
+          "step_id": 3,
+          "action_code": "M2",
+          "action_name": "Move_Obstacle",
+          "physical_media": "Interleaving Paper Cups / Narrow Passages",
+          "precision_tolerance": "Clearance < 10cm",
+          "correction_parameter": "Dynamic RRT* trajectory replanning"
+        },
+        {
+          "step_id": 4,
+          "action_code": "M4",
+          "action_name": "Align_Fine",
+          "physical_media": "Paper Cup Edge / Slot",
+          "precision_tolerance": "< 3mm offset",
+          "correction_parameter": "Eye-in-hand visual servoing"
+        },
+        {
+          "step_id": 5,
+          "action_code": "G3",
+          "action_name": "Grasp_Deformable_Squeeze",
+          "physical_media": "Paper Cup Wall / Apple Prop",
+          "precision_tolerance": "Squeeze deformation depth 3-5mm",
+          "correction_parameter": "Compliance current feedback lock"
+        },
+        {
+          "step_id": 6,
+          "action_code": "C1",
+          "action_name": "Compliance_Current_Check",
+          "physical_media": "Motor Actuators / Paper Structure",
+          "precision_tolerance": "Current spike threshold",
+          "correction_parameter": "Real-time anomaly detection & state retry"
+        }
+      ]
+    },
+    {
+      "demo_id": "demo_4",
+      "demo_name": "SmartTea",
+      "scenario": "Commercial / Household Service",
+      "atomic_actions": [
+        {
+          "step_id": 1,
+          "action_code": "M1",
+          "action_name": "Move_Free",
+          "physical_media": "Air / Tea Table Area",
+          "precision_tolerance": "±10mm",
+          "correction_parameter": "None"
+        },
+        {
+          "step_id": 2,
+          "action_code": "M4",
+          "action_name": "Align_Fine",
+          "physical_media": "Teapot Handle Contour",
+          "precision_tolerance": "< 3mm offset",
+          "correction_parameter": "3D pose estimation & surface sliding"
+        },
+        {
+          "step_id": 3,
+          "action_code": "M2",
+          "action_name": "Move_Obstacle",
+          "physical_media": "Desktop Obstacles / Teacups",
+          "precision_tolerance": "Clearance < 10cm",
+          "correction_parameter": "Obstacle-avoidance trajectory planning"
+        },
+        {
+          "step_id": 4,
+          "action_code": "M3",
+          "action_name": "Align_Coarse",
+          "physical_media": "Teapot Spout / Teacup Opening",
+          "precision_tolerance": "2cm - 5cm center offset",
+          "correction_parameter": "Pitch/Roll tilt pose adjustment"
+        },
+        {
+          "step_id": 5,
+          "action_code": "C1",
+          "action_name": "Compliance_Current_Check",
+          "physical_media": "Teapot Handle / Gripper Motors",
+          "precision_tolerance": "Overload protection limit",
+          "correction_parameter": "Real-time current monitoring & disturbance recovery"
+        }
+      ]
+    },
+    {
+      "demo_id": "demo_5",
+      "demo_name": "MedSort",
+      "scenario": "Healthcare / Clinical Assistance",
+      "atomic_actions": [
+        {
+          "step_id": 1,
+          "action_code": "M1",
+          "action_name": "Move_Free",
+          "physical_media": "Air / Tray to Bins Workspace",
+          "precision_tolerance": "Distance > 10cm",
+          "correction_parameter": "None"
+        },
+        {
+          "step_id": 2,
+          "action_code": "M2",
+          "action_name": "Move_Obstacle",
+          "physical_media": "Close-spaced Bin Rims (< 10cm gaps)",
+          "precision_tolerance": "Clearance < 10cm",
+          "correction_parameter": "Obstacle-aware motion planning"
+        },
+        {
+          "step_id": 3,
+          "action_code": "G1",
+          "action_name": "Grasp_Rigid_Easy",
+          "physical_media": "Rigid Syringe Barrel / Specimen Cup / PET Bottle",
+          "precision_tolerance": "Stable pinch grip",
+          "correction_parameter": "Motor-current feedback check & hold retry"
+        },
+        {
+          "step_id": 4,
+          "action_code": "M3",
+          "action_name": "Align_Coarse",
+          "physical_media": "Item Above Bin Opening (> 8cm/10cm width)",
+          "precision_tolerance": "2cm - 5cm center offset",
+          "correction_parameter": "Visual pose refresh before release"
+        },
+        {
+          "step_id": 5,
+          "action_code": "P2",
+          "action_name": "Place_Coarse",
+          "physical_media": "Open Bin Interior",
+          "precision_tolerance": "Wide container opening target",
+          "correction_parameter": "Post-release camera landing check & re-grasp recovery"
+        }
+      ]
+    }
+  ]
+}

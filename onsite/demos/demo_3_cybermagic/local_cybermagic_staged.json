@@ -1,0 +1,40 @@
+{
+  "mode": "benchmark",
+  "task_name": "cybermagic_andrew_staged_en",
+  "model": {
+    "config_name": "cybermagic_andrew_staged_en_wallx",
+    "deploy": "lan",
+    "model_address": "ws://127.0.0.1:8003",
+    "robot_type": "DESKTOP",
+    "mode_type": "EndPose",
+    "infer_type": "sync",
+    "infer_params": {
+      "action_horizon": 32,
+      "control_dt": 0.005,
+      "interpolate_multiplier": 8,
+      "async_params": {
+        "api_schema": "public_v2",
+        "embodiment": "quanta_x1_pro/gripper-g",
+        "normalization": "provided",
+        "control_context": "masked"
+      }
+    }
+  },
+  "data": [
+    {
+      "case_id": 1,
+      "instruction": "Use the right gripper to pick up the inverted red cup on the right and cover the fruit with it.",
+      "image_path": "",
+      "env_description": {
+        "table": "One inverted red cup on the right within reach, and one fruit at the center. With the robot stopped, confirm the cup fits over the fruit without force and its rim can rest on the table.",
+        "workflow": "Run one operator-selected stage per evaluation: grasp, align, or lower. Stop in WebUI, inspect the scene, and explicitly select the next stage."
+      },
+      "scores_dict": {
+        "Right gripper lifts the red cup while keeping its opening down": 1,
+        "Cup opening is centered above the fruit with clearance": 1,
+        "Cup covers the fruit with its rim on the table and the gripper released": 1
+      },
+      "timeout": 120
+    }
+  ]
+}
