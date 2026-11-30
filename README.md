@@ -1,8 +1,41 @@
 # xsquare-harness
 
-An agent harness for the BRIGHT 2026 Embodied Agent Hackathon
-(X Square desktop dual-arm robot, Wall-X VLA). The harness itself is
-demo-agnostic: each demo is a set of task files.
+Agent harness for the BRIGHT 2026 Embodied Agent Hackathon (X Square Robot,
+San Francisco, Nov 14 to 15, 2026). A hosted vision-language-action model
+(Wall-X) was the only thing allowed to move a dual-arm desktop robot, and we
+could not retrain it. Everything we built steers it from the outside.
+
+## Start here: the code we ran at the event
+
+**[`onsite/`](onsite/)** is the harness that ran on the robot. Final demo
+(Mood on the Rocks): the robot unscrews a bottle cap, pours into a cup and
+stirs with a spoon, as one plan of three steps. All runs were fully autonomous;
+nobody touched the robot or a keyboard once a run started.
+
+- **Relay** between the robot client and the model that never edits the
+  model's actions and never drops the robot's connection.
+- **Recorder** that saves robot state, action chunks and camera frames for
+  every request, plus reports on recorded runs.
+- **Step supervisor** that changes the instruction text step by step and
+  advances when a **vision agent** answers yes about the camera images.
+- **Director**: an optional stronger vision model that suggests instruction
+  changes while a step runs.
+
+Video of real runs at the event:
+[1080p](https://github.com/Galanafai/xsquare-harness/blob/portfolio-media/media/mood_on_the_rocks_hackathon.mp4)
+or [720p](https://github.com/Galanafai/xsquare-harness/blob/portfolio-media/media/mood_on_the_rocks_hackathon_720p.mp4).
+
+Team: Galanafai Windross, [Yanzhou Pan](https://www.linkedin.com/in/yanzhou-pan/)
+and [Kuangyuan Sun](https://www.linkedin.com/in/kuangyuan-sun/). The on-site code
+is a snapshot of my branch of the team repository Yanzhou started; details in
+[`onsite/README.md`](onsite/README.md).
+
+## Before the event: the pre-event harness
+
+Everything below this line describes the harness we built before the event
+(the `xharness/` package, a fake robot and a simulator for testing without
+hardware). It targeted a different demo (a snap-fit assembly) and is kept as
+the record of that preparation.
 
 ## Team status (Nov 12): read this first
 
