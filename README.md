@@ -21,9 +21,15 @@ nobody touched the robot or a keyboard once a run started.
 - **Director**: an optional stronger vision model that suggests instruction
   changes while a step runs.
 
-Video of real runs at the event:
-[1080p](https://github.com/Galanafai/xsquare-harness/blob/portfolio-media/media/mood_on_the_rocks_hackathon.mp4)
-or [720p](https://github.com/Galanafai/xsquare-harness/blob/portfolio-media/media/mood_on_the_rocks_hackathon_720p.mp4).
+<p align="center">
+  <a href="https://github.com/Galanafai/xsquare-harness/blob/portfolio-media/media/mood_on_the_rocks_hackathon.mp4">
+    <img src="https://raw.githubusercontent.com/Galanafai/xsquare-harness/portfolio-media/media/readme_preview.gif" width="360" alt="The robot unscrews a bottle cap, pours into a cup and stirs, fully autonomously">
+  </a>
+  <br>
+  <em>Real autonomous runs at the event, sped up. Click for the full video
+  (<a href="https://github.com/Galanafai/xsquare-harness/blob/portfolio-media/media/mood_on_the_rocks_hackathon.mp4">1080p</a>,
+  <a href="https://github.com/Galanafai/xsquare-harness/blob/portfolio-media/media/mood_on_the_rocks_hackathon_720p.mp4">720p</a>).</em>
+</p>
 
 Team: Galanafai Windross, [Yanzhou Pan](https://www.linkedin.com/in/yanzhou-pan/)
 and [Kuangyuan Sun](https://www.linkedin.com/in/kuangyuan-sun/). The on-site code
