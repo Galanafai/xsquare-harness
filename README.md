@@ -34,7 +34,8 @@ nobody touched the robot or a keyboard once a run started.
 Team: Galanafai Windross, [Yanzhou Pan](https://www.linkedin.com/in/yanzhou-pan/)
 and [Kuangyuan Sun](https://www.linkedin.com/in/kuangyuan-sun/). The on-site code
 is a snapshot of my branch of the team repository Yanzhou started; details in
-[`onsite/README.md`](onsite/README.md).
+[`onsite/README.md`](onsite/README.md). Write-up with what made it hard and what
+we learned: [portfolio](https://scalloped-hourglass-0d2.notion.site/Galanafai-Windross-Portfolio-2df4a45deedf80488a2ef319dd7c9ebb).
 
 ## Before the event: the pre-event harness
 
